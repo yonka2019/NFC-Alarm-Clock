@@ -193,6 +193,12 @@ class NacCardPreference @JvmOverloads constructor(
 			a.toastFlashlight(context)
 		}
 
+		// Sinric Pro. Default for new alarms
+		card.onCardUseSinricChangedListener = NacAlarmCardHolder.OnCardUseSinricChangedListener { _, a ->
+			sharedPreferences.shouldUseSinric = a.shouldUseSinric
+			a.toastSinric(context)
+		}
+
 		// Media
 		card.onCardMediaClickedListener = NacAlarmCardHolder.OnCardMediaClickedListener { _, a ->
 			onCardMediaClickedListener?.onCardMediaClicked(a)

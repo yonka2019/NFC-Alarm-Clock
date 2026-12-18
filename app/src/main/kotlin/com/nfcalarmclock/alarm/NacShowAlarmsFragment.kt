@@ -895,6 +895,13 @@ class NacShowAlarmsFragment
 				alarm.toastFlashlight(context)
 			}
 
+			// Sinric Pro
+			card.onCardUseSinricChangedListener = NacAlarmCardHolder.OnCardUseSinricChangedListener { _, alarm ->
+				NacLog.i("Saving shouldUseSinric=${alarm.shouldUseSinric}")
+				updateAlarm(alarm)
+				alarm.toastSinric(context)
+			}
+
 			// Media
 			card.onCardMediaClickedListener = OnCardMediaClickedListener { _, alarm ->
 
@@ -1027,6 +1034,7 @@ class NacShowAlarmsFragment
 					?.observe(viewLifecycleOwner) { a ->
 						updateAlarm(a)
 						card.refreshRepeatOptionViews()
+						card.refreshSinricButton()
 					}
 
 			}

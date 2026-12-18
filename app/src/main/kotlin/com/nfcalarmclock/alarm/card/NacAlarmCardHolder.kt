@@ -26,6 +26,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.MaterialColors
 import com.nfcalarmclock.R
 import com.nfcalarmclock.alarm.db.NacAlarm
+import com.nfcalarmclock.alarm.options.sinric.NacSinric
 import com.nfcalarmclock.card.NacBaseCardHolder
 import com.nfcalarmclock.card.NacHeightAnimator
 import com.nfcalarmclock.log.NacLog
@@ -166,6 +167,14 @@ class NacAlarmCardHolder(root: View)
 	fun interface OnCardUseFlashlightChangedListener
 	{
 		fun onCardUseFlashlightChanged(card: NacAlarmCardHolder, alarm: NacAlarm)
+	}
+
+	/**
+	 * Listener for when a card will trigger Sinric Pro or not is changed.
+	 */
+	fun interface OnCardUseSinricChangedListener
+	{
+		fun onCardUseSinricChanged(card: NacAlarmCardHolder, alarm: NacAlarm)
 	}
 
 	/**
@@ -336,6 +345,11 @@ class NacAlarmCardHolder(root: View)
 	private val alarmOptionsButton: MaterialButton = root.findViewById(R.id.nac_alarm_options)
 
 	/**
+	 * Sinric Pro on/off button.
+	 */
+	private val sinricButton: MaterialButton = root.findViewById(R.id.nac_sinric)
+
+	/**
 	 * The button to expand the alarm card.
 	 */
 	private val expandButton: MaterialButton = root.findViewById(R.id.nac_expand)
@@ -439,6 +453,11 @@ class NacAlarmCardHolder(root: View)
 	 * Listener for when a card will use flashlight or not is changed.
 	 */
 	var onCardUseFlashlightChangedListener: OnCardUseFlashlightChangedListener? = null
+
+	/**
+	 * Listener for when a card will trigger Sinric Pro or not is changed.
+	 */
+	var onCardUseSinricChangedListener: OnCardUseSinricChangedListener? = null
 
 	/**
 	 * Listener for when a card will use NFC or not is changed.
@@ -958,6 +977,7 @@ class NacAlarmCardHolder(root: View)
 		snoozeOptionsButton.setupRippleColor(sharedPreferences)
 		alarmOptionsButton.setupRippleColor(sharedPreferences)
 		expandButton.setupRippleColor(sharedPreferences)
+		sinricButton.setupRippleColor(sharedPreferences)
 	}
 
 	/**
@@ -980,6 +1000,8 @@ class NacAlarmCardHolder(root: View)
 		setupNfcButtonLongClickListener()
 		setupFlashlightButtonListener()
 		setupFlashlightButtonLongClickListener()
+		setupSinricButtonListener()
+		setupSinricButtonLongClickListener()
 		setupMediaButtonListener()
 		setupVolumeSeekBarListener()
 		setupNameListener()
@@ -1007,6 +1029,7 @@ class NacAlarmCardHolder(root: View)
 		setVibrateButton()
 		setNfcButton()
 		setFlashlightButton()
+		refreshSinricButton()
 		setMediaButton()
 		setVolumeSeekBar()
 		setVolumeImageView()
@@ -1263,6 +1286,27 @@ class NacAlarmCardHolder(root: View)
 		{
 			// Set the new state of the button
 			flashlightButton.isChecked = shouldUseFlashlight
+		}
+	}
+
+	/**
+	 * Refresh the Sinric Pro button: green when on, gray when off. Hidden when the
+	 * Sinric Pro keys are not set.
+	 */
+	fun refreshSinricButton()
+	{
+		val hasKeys = NacSinric.getKeys(sharedPreferences).formatError() == null
+		val vis = if (hasKeys) View.VISIBLE else View.GONE
+		val shouldUseSinric = alarm!!.shouldUseSinric
+
+		if (sinricButton.visibility != vis)
+		{
+			sinricButton.visibility = vis
+		}
+
+		if (sinricButton.isChecked != shouldUseSinric)
+		{
+			sinricButton.isChecked = shouldUseSinric
 		}
 	}
 
@@ -1870,6 +1914,46 @@ class NacAlarmCardHolder(root: View)
 			{
 				// Call the listener
 				onCardButtonLongClickedListener?.onCardButtonLongClicked(this, alarm!!, R.id.nacFlashlightOptionsDialog2)
+			}
+
+			true
+		}
+	}
+
+	/**
+	 * Setup the listener for the Sinric Pro button.
+	 */
+	private fun setupSinricButtonListener()
+	{
+		sinricButton.setOnClickListener { view ->
+
+			// Check if the alarm can be modified
+			if (checkCanModifyAlarm(view))
+			{
+				alarm!!.toggleUseSinric()
+				onCardUseSinricChangedListener?.onCardUseSinricChanged(this, alarm!!)
+			}
+			// Alarm cannot be modified
+			else
+			{
+				// Revert the button press
+				(view as MaterialButton).toggle()
+			}
+
+		}
+	}
+
+	/**
+	 * Setup the listener for when the Sinric Pro button is long clicked.
+	 */
+	private fun setupSinricButtonLongClickListener()
+	{
+		sinricButton.setOnLongClickListener {
+
+			// Check if the alarm can be modified
+			if (checkCanModifyAlarm(it))
+			{
+				onCardButtonLongClickedListener?.onCardButtonLongClicked(this, alarm!!, R.id.nacSinricDialog2)
 			}
 
 			true

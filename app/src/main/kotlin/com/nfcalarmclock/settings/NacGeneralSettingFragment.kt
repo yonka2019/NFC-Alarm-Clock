@@ -141,6 +141,21 @@ class NacGeneralSettingFragment
 	}
 
 	/**
+	 * Show or hide the Sinric Pro icon of the default alarm card, after a key is saved.
+	 */
+	private fun refreshDefaultCardSinricLater()
+	{
+		view?.post {
+			val pref = findPreference<NacCardPreference>(getString(R.string.key_default_alarm_card))
+
+			if (pref?.isCardInitialized() == true)
+			{
+				pref.card.refreshSinricButton()
+			}
+		}
+	}
+
+	/**
 	 * Setup the Sinric Pro keys and the test.
 	 */
 	private fun setupSinric()
@@ -155,6 +170,7 @@ class NacGeneralSettingFragment
 					p.text?.trim()?.ifEmpty { null } ?: notSet
 				}
 				setOnBindEditTextListener { it.isSingleLine = true }
+				setOnPreferenceChangeListener { _, _ -> refreshDefaultCardSinricLater(); true }
 			}
 
 		}
@@ -168,6 +184,7 @@ class NacGeneralSettingFragment
 				it.isSingleLine = true
 				it.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
 			}
+			setOnPreferenceChangeListener { _, _ -> refreshDefaultCardSinricLater(); true }
 		}
 
 		// Test: on, then off, now. Runs in the service, so leaving the screen or
@@ -388,6 +405,10 @@ class NacGeneralSettingFragment
 							NacLog.i("Saving default alarm Sinric Pro options")
 							sharedPreferences!!.shouldUseSinric = a.shouldUseSinric
 							sharedPreferences!!.timeToRunSinric = a.timeToRunSinric
+
+							// Refresh the Sinric Pro icon of the default alarm card
+							pref.card.alarm?.shouldUseSinric = a.shouldUseSinric
+							pref.card.refreshSinricButton()
 						}
 
 						// Volume

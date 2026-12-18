@@ -17,6 +17,10 @@
         android:name="com.nfcalarmclock.alarm.options.flashlight.NacFlashlightOptionsDialog"
         android:label="NacFlashlightOptionsDialog" />
     <dialog
+        android:id="@+id/nacSinricDialog2"
+        android:name="com.nfcalarmclock.alarm.options.sinric.NacSinricDialog"
+        android:label="NacSinricDialog" />
+    <dialog
         android:id="@+id/nacScanNfcTagDialog2"
         android:name="com.nfcalarmclock.alarm.options.nfc.NacScanNfcTagDialog"
         android:label="NacScanNfcTagDialog" >

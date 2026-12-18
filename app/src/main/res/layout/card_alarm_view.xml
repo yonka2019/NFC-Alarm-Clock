@@ -169,6 +169,20 @@
 					-->
 				</LinearLayout>
 
+				<!-- Sinric Pro on/off. Hidden when the Sinric Pro keys are not set -->
+				<com.google.android.material.button.MaterialButton
+					style="@style/Widget.Button.Icon"
+					android:id="@+id/nac_sinric"
+					android:contentDescription="@string/cd_sinric_toggle"
+					android:layout_width="@dimen/touch"
+					android:layout_height="@dimen/isz_large"
+					android:checkable="true"
+					android:visibility="gone"
+					app:icon="@drawable/sinric"
+					app:iconSize="@dimen/isz_small"
+					app:iconTint="@color/card_sinric_button"
+					/>
+
 				<!-- Expand button -->
 				<com.google.android.material.button.MaterialButton
 					style="@style/Widget.Button.Icon"

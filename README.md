@@ -38,7 +38,8 @@ A set time before an alarm, the app turns your Sinric Pro switch on for 10 secon
 2. Google Home app: **+ › Works with Google Home › Sinric Pro**, sign in.
 3. Google Home › **Automations**: starter "*switch* turns on" → your actions.
 4. App: **Settings › General › Sinric Pro**: App Key, App Secret, Device ID (portal › Credentials / Devices). **Test**.
-5. Alarm › **Sinric Pro**: on + minutes before.
+5. Alarm › **Sinric Pro**: on + minutes before. Or tap the **flow icon** on the alarm card: green = on, gray = off. Long press: options. Shown only when the keys are set.
+6. Default for new alarms: same icon on **Settings › General › Default alarm**.
 
 * The app acts as the switch (signed WebSocket event). It checks the keys on each run: wrong App Key, Device ID or App Secret → clear error.
 * Already on → turned off first, so Google sees it turn on.

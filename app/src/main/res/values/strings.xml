@@ -403,6 +403,9 @@
 	<string name="action_sinric_test" tools:ignore="MissingTranslation">Test</string>
 	<string name="message_sinric_testing" tools:ignore="MissingTranslation">Testing… (about 30 s)</string>
 	<string name="message_sinric_test_done" tools:ignore="MissingTranslation">Sinric Pro: switch on for 10 seconds, then off.</string>
+	<string name="message_sinric_enabled" tools:ignore="MissingTranslation">Sinric Pro on</string>
+	<string name="message_sinric_disabled" tools:ignore="MissingTranslation">Sinric Pro off</string>
+	<string name="cd_sinric_toggle" tools:ignore="MissingTranslation">Sinric Pro on or off. Long press for options.</string>
 	<string name="message_sinric_keys_missing" tools:ignore="MissingTranslation">Set the keys in Settings › General › Sinric Pro.</string>
 	<string name="message_sinric_failed" tools:ignore="MissingTranslation">Sinric Pro failed</string>
 	<string name="message_sinric_running" tools:ignore="MissingTranslation">Switch on for 10 seconds, then off</string>

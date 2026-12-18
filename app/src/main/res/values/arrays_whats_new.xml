@@ -2,6 +2,9 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<string-array name="whats_new_items" tools:ignore="InconsistentArrays">
+		<item>12.7.16</item>
+		<item>Added &lt;b>Sinric Pro&lt;/b> icon on the alarm card: green = on, gray = off. Long press for options.</item>
+		<item>Set the default for new alarms on &lt;b>Settings > General > Default alarm&lt;/b>.</item>
 		<item>12.7.14</item>
 		<item>Added versions &lt;b>12.7.9 to 12.7.13&lt;/b> to this list.</item>
 		<item>12.7.13</item>

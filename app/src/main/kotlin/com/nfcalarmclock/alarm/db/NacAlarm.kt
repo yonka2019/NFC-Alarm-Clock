@@ -1699,6 +1699,23 @@ open class NacAlarm()
 	}
 
 	/**
+	 * Toast the Sinric Pro message.
+	 */
+	fun toastSinric(context: Context)
+	{
+		val messageId = if (shouldUseSinric)
+		{
+			R.string.message_sinric_enabled
+		}
+		else
+		{
+			R.string.message_sinric_disabled
+		}
+
+		quickToast(context, messageId)
+	}
+
+	/**
 	 * Toast the NFC message.
 	 */
 	fun toastNfc(context: Context, allNfcTags: List<NacNfcTag>)
@@ -1876,6 +1893,14 @@ open class NacAlarm()
 	fun toggleUseFlashlight()
 	{
 		shouldUseFlashlight = !shouldUseFlashlight
+	}
+
+	/**
+	 * Toggle the Sinric Pro trigger.
+	 */
+	fun toggleUseSinric()
+	{
+		shouldUseSinric = !shouldUseSinric
 	}
 
 	/**

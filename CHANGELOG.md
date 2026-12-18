@@ -1,5 +1,10 @@
 # Changelog
 
+## [v12.7.16] : 2026-12-18
+
+- Added: Sinric Pro icon on the alarm card: green = on, gray = off. Tap: on/off. Long press: options. Shown only when the Sinric Pro keys are set.
+- Added: same icon on Settings › General › Default alarm sets the default for new alarms.
+
 ## [v12.7.14] : 2026-12-08
 
 - Added: What's new popup lists 12.7.9 to 12.7.13 (English only).
