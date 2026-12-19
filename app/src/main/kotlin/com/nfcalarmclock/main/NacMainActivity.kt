@@ -795,6 +795,13 @@ class NacMainActivity
 					true
 				}
 
+				// Sleep (Wakey)
+				R.id.bottom_navigation_sleep ->
+				{
+					navController.navigate(R.id.action_global_nacWakeyFragment)
+					true
+				}
+
 				// Settings
 				R.id.bottom_navigation_settings ->
 				{
@@ -1076,6 +1083,9 @@ class NacMainActivity
 				R.id.nacActiveTimerFragment          -> R.id.bottom_navigation_timer
 				R.id.nacTimerMainMediaPickerFragment -> R.id.bottom_navigation_timer
 
+				// Sleep (Wakey)
+				R.id.nacWakeyFragment                -> R.id.bottom_navigation_sleep
+
 				// Settings
 				R.id.nacMainSettingFragment           -> R.id.bottom_navigation_settings
 				R.id.nacGeneralSettingFragment        -> R.id.bottom_navigation_settings
@@ -1173,7 +1183,8 @@ class NacMainActivity
 		// Create the appbar configuration. The two root destinations are show alarms and
 		// show timers
 		val appBarConfiguration = AppBarConfiguration(
-			setOf(R.id.nacShowAlarmsFragment, R.id.nacShowTimersFragment, R.id.nacMainSettingFragment)
+			setOf(R.id.nacShowAlarmsFragment, R.id.nacShowTimersFragment, R.id.nacWakeyFragment,
+				R.id.nacMainSettingFragment)
 		)
 
 		// Setup navigation with the toolbar

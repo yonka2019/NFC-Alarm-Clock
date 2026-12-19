@@ -22,6 +22,12 @@
 		app:popUpToInclusive="false" />
 
 	<action
+		android:id="@+id/action_global_nacWakeyFragment"
+		app:destination="@id/nacWakeyFragment"
+		app:popUpTo="@id/nacShowAlarmsFragment"
+		app:popUpToInclusive="false" />
+
+	<action
 		android:id="@+id/action_global_nacOnboardingFragment"
 		app:destination="@id/nacOnboardingFragment"
 		app:popUpTo="@id/nacShowAlarmsFragment"
@@ -84,6 +90,12 @@
 		android:id="@+id/nacActiveTimerFragment"
 		android:name="com.nfcalarmclock.timer.active.NacActiveTimerFragment"
 		android:label="@string/title_timer_active" />
+
+	<!-- Sleep (Wakey) -->
+	<fragment
+		android:id="@+id/nacWakeyFragment"
+		android:name="com.nfcalarmclock.wakey.NacWakeyFragment"
+		android:label="@string/word_sleep" />
 
 	<!-- Media pickers -->
 	<fragment

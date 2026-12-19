@@ -10,6 +10,7 @@ plugins {
 	id("com.android.application")
 	id("com.google.dagger.hilt.android")
 	id("com.google.devtools.ksp")
+	id("org.jetbrains.kotlin.plugin.compose")
 }
 
 // Create a file() object pointing to the keystore.properties file
@@ -25,15 +26,21 @@ if (keystorePropertiesFile.exists()) {
 
 android {
 
-	// Version to compile the SDK
-	compileSdk = 36
+	// Version to compile the SDK. 37.1: Compose BOM 2026.12 and lifecycle 2.11
+	// compose need it (Wakey, Sleep tab). targetSdk stays 36
+	compileSdk {
+		version = release(37) {
+			minorApiLevel = 1
+		}
+	}
 
 	defaultConfig {
 		applicationId = "com.nfcalarmclock"
-		minSdk = 24
+		// 26: Wakey (Sleep tab) uses java.time
+		minSdk = 26
 		targetSdk = 36
-		versionCode = 667
-		versionName = "12.7.16"
+		versionCode = 669
+		versionName = "12.8.1"
 	}
 
 	// Configuration for signing the app on release builds. The keystore.properties file must exist
@@ -80,6 +87,8 @@ android {
 	buildFeatures {
 		buildConfig = true
 		viewBinding = true
+		// Wakey (Sleep tab) is Jetpack Compose
+		compose = true
 	}
 
 	// Build variants, FOSS and Google Play
@@ -180,6 +189,17 @@ dependencies {
 	implementation("androidx.dynamicanimation:dynamicanimation:1.1.0")
 	implementation("androidx.navigation:navigation-fragment-ktx:2.9.8")
 	implementation("androidx.navigation:navigation-ui-ktx:2.9.8")
+
+	// Wakey (Sleep tab): Compose, Material 3, DataStore
+	implementation(platform("androidx.compose:compose-bom:2026.12.00"))
+	implementation("androidx.compose.ui:ui")
+	implementation("androidx.compose.ui:ui-graphics")
+	implementation("androidx.compose.material3:material3")
+	implementation("androidx.compose.material:material-icons-core")
+	implementation("androidx.activity:activity-compose:1.9.3")
+	implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
+	implementation("androidx.datastore:datastore-preferences:1.1.7")
+	testImplementation("junit:junit:4.13.2")
 
 	// Room database (Any later requires API > 34
 	implementation("androidx.room:room-runtime:2.8.4")

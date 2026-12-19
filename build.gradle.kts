@@ -8,6 +8,8 @@ plugins {
 	// use it.
 	// This is also why the Kotlin part should always match the Kotlin version above
 	id("com.google.devtools.ksp") version "2.3.7" apply false
+	// Must match the Kotlin version AGP uses (2.2.10)
+	id("org.jetbrains.kotlin.plugin.compose") version "2.2.10" apply false
 }
 
 // Add this snippet to main project build file like this.

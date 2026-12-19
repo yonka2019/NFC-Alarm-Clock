@@ -17,6 +17,7 @@ Customizable and feature-rich alarm clock app that allows you to:
 * See how each permission in the app is used
 * Hide the day of the next alarm in the widget
 * Trigger a Sinric Pro switch before an alarm, to run a Google Home automation
+* Find bedtimes and wake times that land on whole sleep cycles (Sleep tab)
 
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
     alt="Get it on F-Droid"
@@ -55,9 +56,18 @@ A set time before an alarm, the app turns your Sinric Pro switch on for 10 secon
 * Always on, last 200 runs (`files/sinric_runs.json`, device-protected storage).
 * Tap to expand, long press to copy. **Share** as text, **Clear** (asks first; deletes for good).
 
+# Sleep (Wakey)
+
+* Sleep tab = [Wakey](https://github.com/yonka2019/Wakey), as is (Jetpack Compose).
+* "I want to wake up at…" → bedtimes. "I want to sleep now" → wake times.
+* Tap a result → one-time alarm here, with the default alarm settings (NFC too, if on by default).
+* Star a wake time → saved on the tab (up to 8). Gear: cycle (90 min), fall asleep (14 min), favorite sleep time (8h).
+* Own night palette (navy + amber). Stars are static when animations are off.
+* Code: `app/src/main/kotlin/com/nfcalarmclock/wakey/`. Tests: `./gradlew :app:testFossDebugUnitTest`.
+
 # Design
 
-* Dark only. Surfaces, darkest first: `black` (page), `gray_dark` (cards), `gray` (sheets, dialogs), `gray_light` (inputs, rows).
+* Dark only (Sleep tab: Wakey palette). Surfaces, darkest first: `black` (page), `gray_dark` (cards), `gray` (sheets, dialogs), `gray_light` (inputs, rows).
 * One accent: the theme color (default `orange`).
 * Corners: inputs 14dp, cards 20dp, sheets and dialogs 28dp, buttons pill.
 * Tokens: `res/values/colors.xml`, `dimens.xml`, `styles.xml` (`Shape.*`).

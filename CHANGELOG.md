@@ -1,5 +1,13 @@
 # Changelog
 
+## [v12.8.1] : 2026-12-19
+
+- Added: **Sleep** tab (Wakey sleep-cycle calculator). Wake time → bedtimes. "Sleep now" → wake times.
+- Added: tap a result → one-time alarm here (default alarm settings).
+- Added: up to 8 saved wake times, favorite sleep time, cycle and fall-asleep settings (gear).
+- Changed: needs Android 8.0+ (minSdk 26).
+- Changed: bottom bar has 4 tabs, labels always shown.
+
 ## [v12.7.16] : 2026-12-18
 
 - Added: Sinric Pro icon on the alarm card: green = on, gray = off. Tap: on/off. Long press: options. Shown only when the Sinric Pro keys are set.

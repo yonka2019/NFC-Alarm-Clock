@@ -76,6 +76,7 @@
 			app:itemIconSize="@dimen/isz_normal"
 			app:itemIconTint="@color/bottom_navigation_view_color"
 			app:itemTextColor="@color/bottom_navigation_view_color"
+			app:labelVisibilityMode="labeled"
 			app:itemPaddingTop="@dimen/tiny"
 			app:itemPaddingBottom="@dimen/nudge"
 			app:menu="@menu/menu_bottom_navigation"

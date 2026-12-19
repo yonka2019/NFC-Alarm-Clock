@@ -41,6 +41,7 @@
 	<string name="word_alarms">Alarms</string>
 	<string name="word_timer">Timer</string>
 	<string name="word_timers">Timers</string>
+	<string name="word_sleep">Sleep</string>
 	<string name="word_reminder">Reminder</string>
 	<string name="word_more">More</string>
 	<string name="word_allow">Allow</string>

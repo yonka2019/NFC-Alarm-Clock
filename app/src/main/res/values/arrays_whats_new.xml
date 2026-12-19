@@ -2,6 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
 	<string-array name="whats_new_items" tools:ignore="InconsistentArrays">
+		<item>12.8.1</item>
+		<item>New &lt;b>Sleep&lt;/b> tab: bedtimes for a wake time, or wake times if you sleep now. Tap one to add an alarm.</item>
 		<item>12.7.16</item>
 		<item>Added &lt;b>Sinric Pro&lt;/b> icon on the alarm card: green = on, gray = off. Long press for options.</item>
 		<item>Set the default for new alarms on &lt;b>Settings > General > Default alarm&lt;/b>.</item>
